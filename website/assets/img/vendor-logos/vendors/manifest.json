@@ -78,5 +78,10 @@
     "file": "moovit.png",
     "name": "MoovIT",
     "url": "https://moovit.de/"
+  },
+  {
+    "file": "emergent.png",
+    "name": "Emergent",
+    "url": "https://www.emergent.solutions/"
   }
 ]

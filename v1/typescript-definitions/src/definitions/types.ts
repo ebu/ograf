@@ -13,6 +13,10 @@ export type ReturnPayload = {
    * (Optional) A human-readable message to help understand the statusCode.
    */
   statusMessage?: string;
+  /**
+   * Optional Graphic-specific response object returned by the action.
+   */
+  result?: Record<string, unknown>;
 } & VendorExtend;
 
 /**

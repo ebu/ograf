@@ -773,6 +773,10 @@ export interface paths {
                             statusCode: number;
                             /** @description Returned by the updateAction() method */
                             statusMessage?: string;
+                            /** @description Graphic-specific result returned by the action and passed through unchanged. */
+                            result?: {
+                                [key: string]: unknown;
+                            };
                         } & {
                             [key: string]: unknown;
                         };
@@ -871,6 +875,10 @@ export interface paths {
                              * @example 1
                              */
                             currentStep?: number;
+                            /** @description Graphic-specific result returned by the action and passed through unchanged. */
+                            result?: {
+                                [key: string]: unknown;
+                            };
                         } & {
                             [key: string]: unknown;
                         };
@@ -964,6 +972,10 @@ export interface paths {
                              * @example Stopped safely
                              */
                             statusMessage?: string;
+                            /** @description Graphic-specific result returned by the action and passed through unchanged. */
+                            result?: {
+                                [key: string]: unknown;
+                            };
                         } & {
                             [key: string]: unknown;
                         };
@@ -1062,6 +1074,10 @@ export interface paths {
                              * @example Highlighting
                              */
                             statusMessage?: string;
+                            /** @description Graphic-specific result returned by the action and passed through unchanged. */
+                            result?: {
+                                [key: string]: unknown;
+                            };
                         } & {
                             [key: string]: unknown;
                         };

@@ -611,6 +611,7 @@ export interface HttpsOgrafEbuIoV1SpecificationJsonSchemasGraphicsSchemaJson {
     };
     frameRate?: HttpsOgrafEbuIoV1SpecificationJsonSchemasLibConstraintsNumberJson1;
     accessToPublicInternet?: HttpsOgrafEbuIoV1SpecificationJsonSchemasLibConstraintsBooleanJson;
+    audioEnabled?: HttpsOgrafEbuIoV1SpecificationJsonSchemasLibConstraintsBooleanJson1;
     /**
      * Minimum required version(s) of the rendering engine. At least one listed engine requirement should be satisfied by the renderer (e.g. type CEF with version.min 139).
      */
@@ -766,6 +767,30 @@ export interface HttpsOgrafEbuIoV1SpecificationJsonSchemasLibConstraintsBooleanJ
   ideal?: boolean;
   /**
    * This interface was referenced by `HttpsOgrafEbuIoV1SpecificationJsonSchemasLibConstraintsBooleanJson`'s JSON-Schema definition
+   * via the `patternProperty` "^v_.*".
+   *
+   * This interface was referenced by `HttpsOgrafEbuIoV1SpecificationJsonSchemasLibConstraintsBooleanJson1`'s JSON-Schema definition
+   * via the `patternProperty` "^v_.*".
+   */
+  [k: `v_${string}`]: unknown;
+}
+/**
+ * If set, constrains whether the Renderer can play audio.
+ */
+export interface HttpsOgrafEbuIoV1SpecificationJsonSchemasLibConstraintsBooleanJson1 {
+  /**
+   * A boolean specifying a specific, required, value the property must have to be considered acceptable.
+   */
+  exact?: boolean;
+  /**
+   * A boolean specifying an ideal value for the property. If possible, this value will be used, but if it's not possible, the user agent will use the closest possible match.
+   */
+  ideal?: boolean;
+  /**
+   * This interface was referenced by `HttpsOgrafEbuIoV1SpecificationJsonSchemasLibConstraintsBooleanJson`'s JSON-Schema definition
+   * via the `patternProperty` "^v_.*".
+   *
+   * This interface was referenced by `HttpsOgrafEbuIoV1SpecificationJsonSchemasLibConstraintsBooleanJson1`'s JSON-Schema definition
    * via the `patternProperty` "^v_.*".
    */
   [k: `v_${string}`]: unknown;

@@ -229,6 +229,10 @@
                         "description": "If set, specifies requirement on whether the renderer has access to the public internet or not.",
                         "$ref": "https://ograf.ebu.io/v1/specification/json-schemas/lib/constraints/boolean.json"
                     },
+                    "audioEnabled": {
+                        "description": "If set, constrains whether the Renderer can play audio.",
+                        "$ref": "https://ograf.ebu.io/v1/specification/json-schemas/lib/constraints/boolean.json"
+                    },
                     "engine": {
                         "description": "Minimum required version(s) of the rendering engine. At least one listed engine requirement should be satisfied by the renderer (e.g. type CEF with version.min 139).",
                         "type": "array",

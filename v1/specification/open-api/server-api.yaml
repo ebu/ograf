@@ -523,6 +523,10 @@ paths:
                   statusMessage:
                     description: "Returned by the updateAction() method"
                     type: string
+                  result:
+                    description: "Graphic-specific result returned by the action and passed through unchanged."
+                    type: object
+                    additionalProperties: true
                 required:
                   - graphicInstanceId
                   - statusCode
@@ -597,6 +601,10 @@ paths:
                     description: The resulting step from a PlayAction. Not included when stepCount is 0 or the Graphic has transitioned to the end.
                     type: number
                     example: 1
+                  result:
+                    description: "Graphic-specific result returned by the action and passed through unchanged."
+                    type: object
+                    additionalProperties: true
                 required:
                   - graphicInstanceId
                   - statusCode
@@ -666,6 +674,10 @@ paths:
                     description: "Returned by the stopAction() method"
                     type: string
                     example: "Stopped safely"
+                  result:
+                    description: "Graphic-specific result returned by the action and passed through unchanged."
+                    type: object
+                    additionalProperties: true
                 required:
                   - graphicInstanceId
                   - statusCode
@@ -742,6 +754,10 @@ paths:
                     description: "Returned by the customAction() method"
                     type: string
                     example: "Highlighting"
+                  result:
+                    description: "Graphic-specific result returned by the action and passed through unchanged."
+                    type: object
+                    additionalProperties: true
                 required:
                   - graphicInstanceId
                   - statusCode

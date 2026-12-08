@@ -1719,6 +1719,8 @@ export interface components {
                 frameRate?: components["schemas"]["number"];
                 /** @description If set, specifies requirement on whether the renderer has access to the public internet or not. */
                 accessToPublicInternet?: components["schemas"]["boolean"];
+                /** @description If set, constrains whether the Renderer can play audio. */
+                audioEnabled?: components["schemas"]["boolean"];
                 /** @description Minimum required version(s) of the rendering engine. At least one listed engine requirement should be satisfied by the renderer (e.g. type CEF with version.min 139). */
                 engine?: ({
                     /** @description Identifier of the rendering engine (e.g. CEF, Gecko). Vendor-specific types are allowed. */

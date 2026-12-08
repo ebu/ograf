@@ -85,6 +85,9 @@ Non-real-time rendering has no requirement on the speed of rendering, it can be 
 typically used in post-production scenarios. A Graphic MUST be either marked as real-time, non-real-time or both,
 by means of the `supportsRealTime` and `supportsNonRealTime` fields.
 
+For real-time audio, implementations are encouraged to use standard web APIs such as the
+[Web Audio API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API).
+
 In case of a non-real-time Graphic, there are two additional functions that need to be implemented by the Graphic:
 `goToTime()` and `setActionsSchedule()` (see [Web Component Interface](#web-component-interface) for their definition).
 
@@ -182,6 +185,7 @@ The RenderRequirement object contains the following fields:
 | resolution.height | NumberConstraint |          |         | Specifies renderer height resolution requirement. |
 | frameRate         | NumberConstraint |          |         | Specifies renderer frameRate requirement. |
 | accessToPublicInternet | BooleanConstraint |          |    | Specifies requirement on whether the renderer has access to the public internet or not. |
+| audioEnabled           | BooleanConstraint |          |    | Constrains whether the Renderer can play audio. If omitted, there is no audio constraint. |
 | engine                 | EngineRequirement[] |        |    | Array of minimum version requirements for the rendering engine |
 
 ##### NumberConstraint

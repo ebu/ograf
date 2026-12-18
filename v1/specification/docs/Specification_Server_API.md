@@ -34,11 +34,22 @@ The `/ograf/v1` path prefix used in examples is allowed, but not required.
 * The Server MAY validate `params.data` sent to `load()` or `updateAction()` against the Graphic Manifest's `schema` field.
 * Handling data that does not conform to the schema is implementation-specific. The specification does not require a hard failure or prescribe an HTTP status code or response body.
 
-### Security (optional)
+### Authentication (optional)
 
-* The current version of the Server API doesn't specify any security measures.
-* It is up to the vendor to ensure security/authentication.
-* Future versions of the Server API may include optional/recommended security/authentication methods.
+A Server MAY require authentication. If it does:
+
+* The Server MUST accept a bearer token in the `Authorization` header, for example `Authorization: Bearer 4d1f0c...`.
+* The Server MUST respond with `401` and an `ErrorResponse` body when the token is missing or not accepted.
+* How a Controller gets a token is up to the Server. For example, a user can create one in the Server's settings and paste it into the Controller.
+* A Server SHOULD only accept tokens over HTTPS, unless it is only reachable on a trusted network.
+
+A Controller SHOULD let the user enter a token, and send it with every request when one is set.
+
+A Server that does not require authentication ignores the `Authorization` header.
+
+Some Controllers only let the user enter a base URL. A Server MAY also accept a token as part of the base URL path, for example `https://example.com/ograf/4d1f0c.../v1`, as described under [Base URL and path prefixes](#base-url-and-path-prefixes). This is a fallback: a token in the URL ends up in logs and browser history more easily than one in a header.
+
+Encryption is left to the transport (HTTPS).
 
 ### CORS (optional)
 
@@ -47,6 +58,6 @@ To ensure that web-based Graphics Controllers can access the API, the Server MAY
 ```yaml
 Access-Control-Allow-Origin: *
 Access-Control-Allow-Methods: GET, PUT, POST, HEAD, OPTIONS, DELETE
-Access-Control-Allow-Headers: Content-Type, Accept
+Access-Control-Allow-Headers: Content-Type, Accept, Authorization
 Access-Control-Max-Age: 3600
 ```

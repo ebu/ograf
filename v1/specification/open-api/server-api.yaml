@@ -15,6 +15,10 @@ servers:
   - url: http://localhost:8080/ograf/v1
   - url: http://localhost:3000/ograf/v1
   - url: http://localhost/ograf/v1
+security:
+  # Authentication is optional. A Server either requires none, or a bearer token.
+  - {}
+  - bearerAuth: []
 paths:
   /:
     get:
@@ -44,6 +48,12 @@ paths:
                     example: '1.0'
                 required:
                   - name
+        401:
+          description: Authentication is missing or was not accepted. Only returned by a Server that requires authentication.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
         500:
           description: Internal Server Error
           content:
@@ -68,6 +78,12 @@ paths:
                       $ref: "#/components/schemas/GraphicListInfo"
                 required:
                   - graphics
+        401:
+          description: Authentication is missing or was not accepted. Only returned by a Server that requires authentication.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
         500:
           description: Internal Server Error
           content:
@@ -105,6 +121,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
+        401:
+          description: Authentication is missing or was not accepted. Only returned by a Server that requires authentication.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
         500:
           description: Internal Server Error
           content:
@@ -135,6 +157,12 @@ paths:
                 type: object
         404:
           description: No Graphic found with the given ID and version
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        401:
+          description: Authentication is missing or was not accepted. Only returned by a Server that requires authentication.
           content:
             application/json:
               schema:
@@ -193,6 +221,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
+        401:
+          description: Authentication is missing or was not accepted. Only returned by a Server that requires authentication.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
         500:
           description: Internal Server Error
           content:
@@ -227,6 +261,12 @@ paths:
                         - name
                 required:
                   - renderers
+        401:
+          description: Authentication is missing or was not accepted. Only returned by a Server that requires authentication.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
         500:
           description: Internal Server Error
           content:
@@ -257,6 +297,12 @@ paths:
                   - renderer
         404:
           description: No Renderer found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        401:
+          description: Authentication is missing or was not accepted. Only returned by a Server that requires authentication.
           content:
             application/json:
               schema:
@@ -292,6 +338,12 @@ paths:
                 $ref: "#/components/schemas/RenderTargetInfo"
         404:
           description: No RenderTarget found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        401:
+          description: Authentication is missing or was not accepted. Only returned by a Server that requires authentication.
           content:
             application/json:
               schema:
@@ -350,6 +402,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
+        401:
+          description: Authentication is missing or was not accepted. Only returned by a Server that requires authentication.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
         500:
           description: Internal Server Error
           content:
@@ -390,6 +448,12 @@ paths:
                 $ref: "#/components/schemas/ClearGraphicsResponse"
         404:
           description: No Renderer found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        401:
+          description: Authentication is missing or was not accepted. Only returned by a Server that requires authentication.
           content:
             application/json:
               schema:
@@ -464,6 +528,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
+        401:
+          description: Authentication is missing or was not accepted. Only returned by a Server that requires authentication.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
         500:
           description: Internal Server Error (ie the error comes from the Server or Renderer)
           content:
@@ -528,6 +598,12 @@ paths:
                   - statusCode
         404:
           description: No GraphicInstance or RenderTarget found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        401:
+          description: Authentication is missing or was not accepted. Only returned by a Server that requires authentication.
           content:
             application/json:
               schema:
@@ -606,6 +682,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
+        401:
+          description: Authentication is missing or was not accepted. Only returned by a Server that requires authentication.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
         500:
           description: Internal Server Error (ie the error comes from the Server or Renderer)
           content:
@@ -671,6 +753,12 @@ paths:
                   - statusCode
         404:
           description: No GraphicInstance or RenderTarget found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        401:
+          description: Authentication is missing or was not accepted. Only returned by a Server that requires authentication.
           content:
             application/json:
               schema:
@@ -747,6 +835,12 @@ paths:
                   - statusCode
         404:
           description: No GraphicInstance or RenderTarget found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        401:
+          description: Authentication is missing or was not accepted. Only returned by a Server that requires authentication.
           content:
             application/json:
               schema:
@@ -1134,3 +1228,8 @@ components:
       required:
         - id
         - payload
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      description: "A token sent in the Authorization header. How a Controller gets the token is up to the Server, for example a token generated in the Server's settings."

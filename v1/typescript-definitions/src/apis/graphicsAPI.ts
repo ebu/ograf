@@ -36,6 +36,12 @@ export interface Graphic {
 
       /** A set of characteristics / capabilities of the Renderer, that affects how the Graphic will be rendered. */
       renderCharacteristics: RenderCharacteristics;
+
+      /**
+       * Returns the current shared time, in milliseconds since the Unix epoch (realtime only, optional).
+       * When provided, the Graphic should use this instead of Date.now().
+       */
+      getTime?: () => number;
     } & VendorExtend
   ) => Promise<ReturnPayload | undefined>;
 
@@ -52,6 +58,8 @@ export interface Graphic {
       data: unknown;
       /** If true, skips animation (defaults to false) */
       skipAnimation?: boolean;
+      /** The shared time at which the action was given, in milliseconds since the Unix epoch (realtime only, optional) */
+      actionTime?: number;
     } & VendorExtend
   ) => Promise<ReturnPayload | undefined>;
 
@@ -64,6 +72,8 @@ export interface Graphic {
       goto?: number;
       /** If true, skips animation (defaults to false) */
       skipAnimation?: boolean;
+      /** The shared time at which the action was given, in milliseconds since the Unix epoch (realtime only, optional) */
+      actionTime?: number;
     } & VendorExtend
   ) => Promise<PlayActionReturnPayload>;
 
@@ -71,7 +81,9 @@ export interface Graphic {
   stopAction: (
     params: {
       /** If true, skips animation (defaults to false) */
-      skipAnimation?: boolean
+      skipAnimation?: boolean;
+      /** The shared time at which the action was given, in milliseconds since the Unix epoch (realtime only, optional) */
+      actionTime?: number;
     } & VendorExtend
   ) => Promise<ReturnPayload | undefined>;
 
@@ -80,7 +92,10 @@ export interface Graphic {
    * @returns The return value of the invoked method (vendor-specific)
    */
   customAction: (
-    params: ActionInvokeParams
+    params: ActionInvokeParams & {
+      /** The shared time at which the action was given, in milliseconds since the Unix epoch (realtime only, optional) */
+      actionTime?: number;
+    }
   ) => Promise<ReturnPayload | undefined>;
 
   /**

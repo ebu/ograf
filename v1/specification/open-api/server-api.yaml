@@ -507,7 +507,7 @@ paths:
                 - params
       responses:
         200:
-          description: updateAction() successfully executed
+          description: "updateAction() was executed and its Promise resolved on the Renderer"
           content:
             application/json:
               schema:
@@ -526,6 +526,18 @@ paths:
                 required:
                   - graphicInstanceId
                   - statusCode
+        202:
+          description: "The action was accepted, but the Server responded before updateAction() resolved on the Renderer. The Graphic may still be animating."
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  graphicInstanceId:
+                    description: "Unique ID of the affected GraphicInstance"
+                    $ref: "#/components/schemas/GraphicInstanceId"
+                required:
+                  - graphicInstanceId
         404:
           description: No GraphicInstance or RenderTarget found
           content:
@@ -576,7 +588,7 @@ paths:
 
       responses:
         200:
-          description: playAction() successfully executed
+          description: "playAction() was executed and its Promise resolved on the Renderer"
           content:
             application/json:
               schema:
@@ -600,6 +612,18 @@ paths:
                 required:
                   - graphicInstanceId
                   - statusCode
+        202:
+          description: "The action was accepted, but the Server responded before playAction() resolved on the Renderer. The Graphic may still be animating."
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  graphicInstanceId:
+                    description: "Unique ID of the affected GraphicInstance"
+                    $ref: "#/components/schemas/GraphicInstanceId"
+                required:
+                  - graphicInstanceId
         404:
           description: No GraphicInstance or RenderTarget found
           content:
@@ -649,7 +673,7 @@ paths:
                 - params
       responses:
         200:
-          description: stopAction() successfully executed
+          description: "stopAction() was executed and its Promise resolved on the Renderer"
           content:
             application/json:
               schema:
@@ -669,6 +693,18 @@ paths:
                 required:
                   - graphicInstanceId
                   - statusCode
+        202:
+          description: "The action was accepted, but the Server responded before stopAction() resolved on the Renderer. The Graphic may still be animating."
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  graphicInstanceId:
+                    description: "Unique ID of the affected GraphicInstance"
+                    $ref: "#/components/schemas/GraphicInstanceId"
+                required:
+                  - graphicInstanceId
         404:
           description: No GraphicInstance or RenderTarget found
           content:
@@ -725,7 +761,7 @@ paths:
                 - params
       responses:
         200:
-          description: customAction() successfully executed
+          description: "customAction() was executed and its Promise resolved on the Renderer"
           content:
             application/json:
               schema:
@@ -745,6 +781,18 @@ paths:
                 required:
                   - graphicInstanceId
                   - statusCode
+        202:
+          description: "The action was accepted, but the Server responded before customAction() resolved on the Renderer. The Graphic may still be animating."
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  graphicInstanceId:
+                    description: "Unique ID of the affected GraphicInstance"
+                    $ref: "#/components/schemas/GraphicInstanceId"
+                required:
+                  - graphicInstanceId
         404:
           description: No GraphicInstance or RenderTarget found
           content:

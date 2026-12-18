@@ -509,6 +509,8 @@ export interface paths {
                         payload: unknown;
                         /** @description If true, skips animation (defaults to false) */
                         skipAnimation?: boolean;
+                        /** @description Time at which the action was given, in milliseconds since the Unix epoch (realtime only, optional) */
+                        actionTime?: number;
                     } & {
                         [key: string]: unknown;
                     };
@@ -1356,6 +1358,8 @@ export interface components {
             data: unknown;
             /** @description If true, skips animation (defaults to false) */
             skipAnimation?: boolean;
+            /** @description Time at which the action was given, in milliseconds since the Unix epoch (realtime only, optional) */
+            actionTime?: number;
         } & {
             [key: string]: unknown;
         };
@@ -1367,6 +1371,8 @@ export interface components {
             goto?: number;
             /** @description If true, skips animation (defaults to false) */
             skipAnimation?: boolean;
+            /** @description Time at which the action was given, in milliseconds since the Unix epoch (realtime only, optional) */
+            actionTime?: number;
         } & {
             [key: string]: unknown;
         };
@@ -1374,6 +1380,8 @@ export interface components {
         StopActionParams: {
             /** @description If true, skips animation (defaults to false) */
             skipAnimation?: boolean;
+            /** @description Time at which the action was given, in milliseconds since the Unix epoch (realtime only, optional) */
+            actionTime?: number;
         } & {
             [key: string]: unknown;
         };
@@ -1388,6 +1396,8 @@ export interface components {
             payload: unknown;
             /** @description If true, skips animation (defaults to false) */
             skipAnimation?: boolean;
+            /** @description Time at which the action was given, in milliseconds since the Unix epoch (realtime only, optional) */
+            actionTime?: number;
         } & {
             [key: string]: unknown;
         };
@@ -1407,6 +1417,8 @@ export interface components {
             payload: unknown;
             /** @description If true, skips animation (defaults to false) */
             skipAnimation?: boolean;
+            /** @description Time at which the action was given, in milliseconds since the Unix epoch (realtime only, optional) */
+            actionTime?: number;
         } & {
             [key: string]: unknown;
         };

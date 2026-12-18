@@ -257,7 +257,6 @@ load: (
     data: unknown;
     renderType: "realtime" | "non-realtime";
     renderCharacteristics: RenderCharacteristics;
-    getTime?: () => number;
   } & VendorExtend
 ) => Promise<ReturnPayload | undefined>;
 ```
@@ -268,8 +267,6 @@ contains the initial internal state of the Graphic and follows the model describ
 The `renderType` field gives the Graphic an indication whether the rendering is done in realtime or non-realtime.
 The `renderCharacteristics` field provides the Graphic a set of characteristics / capabilities of the Renderer, that
 could affect how the Graphic will be rendered.
-
-The optional `getTime` field is a function that returns the current shared time. See [Shared time](#shared-time).
 
 A Promise is returned that MUST resolve when the Graphic is ready to receive 'action' methods (`playAction()`,
 `stopAction()`, `updateAction()`, `customAction()`). This way, Renderers are able to implement 'load-and-play'
@@ -303,7 +300,7 @@ The `skipAnimation` field indicates whether the Graphic should transition with o
 When not provided, the `skipAnimation` field defaults to `false`. The Graphic MUST skip the animation when
 `skipAnimation` is set to `true`.
 
-The optional `actionTime` field is the shared time at which the action was given. See [Shared time](#shared-time).
+The optional `actionTime` field is the time at which the action was given. See [Action time](#action-time).
 
 The `delta` and `goto` fields indicate the target step. Steps are zero-based indexed. `delta` is used for relative steps,
 `goto` for an absolute step number. The target step MUST be determined as follows by the Graphic:
@@ -356,7 +353,7 @@ The `skipAnimation` field indicates whether the Graphic should disappear with or
 When not provided, the `skipAnimation` field defaults to `false`. The Graphic MUST skip the animation when
 `skipAnimation` is set to `true`.
 
-The optional `actionTime` field is the shared time at which the action was given. See [Shared time](#shared-time).
+The optional `actionTime` field is the time at which the action was given. See [Action time](#action-time).
 
 The returned Promise MUST resolve when the Graphic is stopped from being displayed. The point in time when the Promise
 returned by the `stopAction()` function is resolved SHOULD indicate that the graphic is ready to execute another action.
@@ -381,7 +378,7 @@ The `skipAnimation` field indicates whether the Graphic should update with or wi
 When not provided, the `skipAnimation` field defaults to `false`. The Graphic MUST skip the animation when
 `skipAnimation` is set to `true`.
 
-The optional `actionTime` field is the shared time at which the action was given. See [Shared time](#shared-time).
+The optional `actionTime` field is the time at which the action was given. See [Action time](#action-time).
 
 The returned Promise MUST resolve after the execution of the update.
 The point in time when the Promise is resolved SHOULD indicate that the graphic is ready to execute another action.
@@ -408,7 +405,7 @@ The `skipAnimation` field indicates whether the Graphic should perform the actio
 When not provided, the `skipAnimation` field defaults to `false`. The Graphic MUST skip the animation when
 `skipAnimation` is set to `true`.
 
-The optional `actionTime` field is the shared time at which the action was given. See [Shared time](#shared-time).
+The optional `actionTime` field is the time at which the action was given. See [Action time](#action-time).
 
 The returned Promise MUST resolve after the execution of the action.
 The point in time when the Promise is resolved SHOULD indicate that the graphic is ready to execute another action.
@@ -418,32 +415,23 @@ Typically, it could be when a graphic has finished an animation of the action.
 
 Additionally, every non-real-time Graphic MUST implement the following functions.
 
-#### Shared time
+#### Action time
 
-Several Renderers often show the same Graphic at the same time: a program output, a backup output, a preview and a
-multiviewer, or a web page. A Renderer can also be reloaded while a Graphic is on air. When a Graphic shows something
-that depends on time, like a countdown, a clock or a ticker that started on `playAction()`, each Renderer would
-otherwise show its own value, based on the moment that Renderer received the call.
+The same Graphic is sometimes shown by more than one Renderer at once, for example browser-source Renderers, Renderers
+for several output formats, or a main and a backup Renderer on separate machines. An action can also arrive late, or
+be repeated to restore a Graphic after a Renderer reloads. Without a common reference, each Renderer starts its
+animation at the moment it received the call.
 
-To avoid that, a Renderer MAY provide a shared time. Shared time is expressed in milliseconds since the Unix epoch, on
-a clock that all Renderers showing the Graphic agree on (for example the time of the Server).
+To avoid that, the caller MAY pass `actionTime` in `playAction()`, `stopAction()`, `updateAction()` and
+`customAction()`. It is the time at which the action was given, in milliseconds since the Unix epoch. When a Renderer
+calls actions again to restore the state of a Graphic, it SHOULD pass the original `actionTime` of each action.
 
-The system clocks of the machines running the Renderers do not need to be in sync. A Renderer can, for example,
-measure the offset between its own clock and the Server's clock, or use a time protocol such as NTP or PTP. `getTime`
-is a function rather than a fixed offset, so a Renderer can correct for drift while the Graphic is loaded.
+A Graphic that uses `actionTime` compares it with its own clock (`Date.now()`) and MAY skip ahead into its animation by
+the difference. This assumes the clocks of the machines involved are in sync, for example through NTP. A Graphic MAY
+ignore an `actionTime` that is far from its own clock. A Graphic that does not use `actionTime` ignores it.
 
-* In `load()`, the Renderer MAY pass `getTime`, a function that returns the current shared time.
-* In `playAction()`, `stopAction()`, `updateAction()` and `customAction()`, the Renderer MAY pass `actionTime`, the
-  shared time at which the action was given. When a Renderer calls actions again to restore the state of a Graphic
-  (for example after a reload), it SHOULD pass the original `actionTime` of each action.
-* A Renderer that passes `actionTime` MUST also pass `getTime` in `load()`.
-
-A Graphic that uses time SHOULD use `getTime()` instead of `Date.now()` when it is provided, and SHOULD count from
-`actionTime` instead of from the moment the call arrived. For example, a countdown that starts on `playAction()` shows
-`duration - (getTime() - actionTime)`.
-
-When `getTime` is not provided, the Graphic uses its own clock, as before. Shared time only applies to realtime
-rendering. In non-realtime rendering, `goToTime()` and `setActionsSchedule()` already define time.
+`actionTime` only applies to realtime rendering. In non-realtime rendering, `goToTime()` and `setActionsSchedule()`
+already define time.
 
 
 #### goToTime()

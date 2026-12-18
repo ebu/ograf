@@ -332,6 +332,9 @@ paths:
                 skipAnimation:
                   description: If true, skips animation (defaults to false)
                   type: boolean
+                actionTime:
+                  description: Time at which the action was given, in milliseconds since the Unix epoch (realtime only, optional)
+                  type: number
               required:
                 - payload
       responses:
@@ -1083,6 +1086,9 @@ components:
         skipAnimation:
           description: If true, skips animation (defaults to false)
           type: boolean
+        actionTime:
+          description: Time at which the action was given, in milliseconds since the Unix epoch (realtime only, optional)
+          type: number
       required:
         - data
     PlayActionParams:
@@ -1098,6 +1104,9 @@ components:
         skipAnimation:
           description: If true, skips animation (defaults to false)
           type: boolean
+        actionTime:
+          description: Time at which the action was given, in milliseconds since the Unix epoch (realtime only, optional)
+          type: number
     StopActionParams:
       description: "Params to send to the stopAction() method of the GraphicInstance"
       type: object
@@ -1105,6 +1114,9 @@ components:
         skipAnimation:
           description: If true, skips animation (defaults to false)
           type: boolean
+        actionTime:
+          description: Time at which the action was given, in milliseconds since the Unix epoch (realtime only, optional)
+          type: number
     CustomActionParams:
       description: "Params to send to the customAction() method of the GraphicInstance"
       type: object
@@ -1115,6 +1127,9 @@ components:
         skipAnimation:
           description: If true, skips animation (defaults to false)
           type: boolean
+        actionTime:
+          description: Time at which the action was given, in milliseconds since the Unix epoch (realtime only, optional)
+          type: number
       required:
         - payload
     CustomActionParamsWithId:
@@ -1131,6 +1146,9 @@ components:
         skipAnimation:
           description: If true, skips animation (defaults to false)
           type: boolean
+        actionTime:
+          description: Time at which the action was given, in milliseconds since the Unix epoch (realtime only, optional)
+          type: number
       required:
         - id
         - payload

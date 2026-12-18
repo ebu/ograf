@@ -50,6 +50,15 @@ export interface paths {
                         };
                     };
                 };
+                /** @description Authentication is missing or was not accepted. Only returned by a Server that requires authentication. */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
                 /** @description Internal Server Error */
                 500: {
                     headers: {
@@ -97,6 +106,15 @@ export interface paths {
                         } & {
                             [key: string]: unknown;
                         };
+                    };
+                };
+                /** @description Authentication is missing or was not accepted. Only returned by a Server that requires authentication. */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
                     };
                 };
                 /** @description Internal Server Error */
@@ -152,6 +170,15 @@ export interface paths {
                         };
                     };
                 };
+                /** @description Authentication is missing or was not accepted. Only returned by a Server that requires authentication. */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
                 /** @description No Graphic found with the given ID and version */
                 404: {
                     headers: {
@@ -197,6 +224,15 @@ export interface paths {
                     };
                     content: {
                         "application/json": Record<string, never>;
+                    };
+                };
+                /** @description Authentication is missing or was not accepted. Only returned by a Server that requires authentication. */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
                     };
                 };
                 /** @description No Graphic found with the given ID and version */
@@ -268,6 +304,15 @@ export interface paths {
                         "application/json": components["schemas"]["ErrorResponse"];
                     };
                 };
+                /** @description Authentication is missing or was not accepted. Only returned by a Server that requires authentication. */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
                 /** @description No Graphic or thumbnail found with the given ID and file reference */
                 404: {
                     headers: {
@@ -332,6 +377,15 @@ export interface paths {
                         };
                     };
                 };
+                /** @description Authentication is missing or was not accepted. Only returned by a Server that requires authentication. */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
                 /** @description Internal Server Error */
                 500: {
                     headers: {
@@ -382,6 +436,15 @@ export interface paths {
                         } & {
                             [key: string]: unknown;
                         };
+                    };
+                };
+                /** @description Authentication is missing or was not accepted. Only returned by a Server that requires authentication. */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
                     };
                 };
                 /** @description No Renderer found */
@@ -442,6 +505,15 @@ export interface paths {
                     };
                     content: {
                         "application/json": components["schemas"]["RenderTargetInfo"];
+                    };
+                };
+                /** @description Authentication is missing or was not accepted. Only returned by a Server that requires authentication. */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
                     };
                 };
                 /** @description No RenderTarget found */
@@ -529,6 +601,15 @@ export interface paths {
                         };
                     };
                 };
+                /** @description Authentication is missing or was not accepted. Only returned by a Server that requires authentication. */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
                 /** @description No Renderer found */
                 404: {
                     headers: {
@@ -592,6 +673,15 @@ export interface paths {
                     };
                     content: {
                         "application/json": components["schemas"]["ClearGraphicsResponse"];
+                    };
+                };
+                /** @description Authentication is missing or was not accepted. Only returned by a Server that requires authentication. */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
                     };
                 };
                 /** @description No Renderer found */
@@ -688,6 +778,15 @@ export interface paths {
                         };
                     };
                 };
+                /** @description Authentication is missing or was not accepted. Only returned by a Server that requires authentication. */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
                 /** @description No Graphic or RenderTarget found */
                 404: {
                     headers: {
@@ -776,6 +875,15 @@ export interface paths {
                         } & {
                             [key: string]: unknown;
                         };
+                    };
+                };
+                /** @description Authentication is missing or was not accepted. Only returned by a Server that requires authentication. */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
                     };
                 };
                 /** @description No GraphicInstance or RenderTarget found */
@@ -876,6 +984,15 @@ export interface paths {
                         };
                     };
                 };
+                /** @description Authentication is missing or was not accepted. Only returned by a Server that requires authentication. */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
                 /** @description No GraphicInstance or RenderTarget found */
                 404: {
                     headers: {
@@ -967,6 +1084,15 @@ export interface paths {
                         } & {
                             [key: string]: unknown;
                         };
+                    };
+                };
+                /** @description Authentication is missing or was not accepted. Only returned by a Server that requires authentication. */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
                     };
                 };
                 /** @description No GraphicInstance or RenderTarget found */
@@ -1065,6 +1191,15 @@ export interface paths {
                         } & {
                             [key: string]: unknown;
                         };
+                    };
+                };
+                /** @description Authentication is missing or was not accepted. Only returned by a Server that requires authentication. */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
                     };
                 };
                 /** @description No GraphicInstance or RenderTarget found */

@@ -29,6 +29,18 @@ For example, if the base URL is `https://example.com/my/prefix/ograf/v1`, the Op
 
 The `/ograf/v1` path prefix used in examples is allowed, but not required.
 
+### When an action responds
+
+For `updateAction`, `playAction`, `stopAction` and `customActions/{customActionId}` on a GraphicInstance:
+
+* A `200` response means the Graphic's method was called and its returned Promise resolved. The `statusCode` and
+  `statusMessage` fields are the values the Graphic returned. A Controller can use this to run actions in sequence, for
+  example to let one Graphic finish animating out before the next one animates in.
+* A Server that responds before the Promise resolved, for example because it sends the action to several Renderers or
+  stores it for a Renderer that is not connected, MUST respond with `202` instead.
+* A Controller that receives `202` does not know when the action finished. It MAY use the Graphic's `actionDurations`
+  (see the [Graphics specification](Specification.md#action-durations)) to estimate it.
+
 ### Graphic data validation (optional)
 
 * The Server MAY validate `params.data` sent to `load()` or `updateAction()` against the Graphic Manifest's `schema` field.

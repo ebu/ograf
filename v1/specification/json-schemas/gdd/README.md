@@ -12,7 +12,7 @@ It supports all the basic JSON types (such as `strings` and `numbers`) but also 
 which can be used by _Graphics client GUIs_ to auto-generate input forms for the data.
 
 All **GDD Types** are designed to gracefully degrade in case the GUI can't handle that particular type.
-One example is the `["string", "RRGGBB"]` type which (when supported) can provide a color-picker in the GUI,
+One example is the `color-rrggbb` GDD Type which (when supported) can provide a color-picker in the GUI,
 but if not supported will gracefully degrade to a simple text input.
 
 
@@ -41,7 +41,7 @@ It supports all the basic JSON types (such as strings and numbers) but also exte
 which can be used by _Graphics client GUIs_ to auto-generate input forms for the data.
 
 All **GDD Types** are designed to gracefully degrade in case the GUI can't handle that particular type.
-One example is the `["string", "RRGGBB"]` type which (when supported) can provide a color-picker in the GUI,
+One example is the `color-rrggbb` GDD Type which (when supported) can provide a color-picker in the GUI,
 but if not supported will gracefully degrade to a simple text input.
 
 The GUIs are expected to validate the form-data before submitting it to the GFX Clients.
@@ -467,12 +467,18 @@ To degrade gracefully, it is recommended that you follow these practices when im
 
 ```javascript
 function determineComponent(prop) {
-  // List of supported GUI components, starting with "longest gddType" first:
-  if (prop.gddType.match("file-path/image-path"))
-    return componentImagePicker(prop, allowOptional);
-  if (prop.gddType.match("file-path"))
-    return componentFilePicker(prop, allowOptional);
-  if (prop.gddType.match("rrggbb")) return componentRRGGBB(prop, allowOptional);
+  // Start with the full GDD Type and degrade by dropping the last "/" segment,
+  // e.g. "file-path/image-path/my-type" -> "file-path/image-path" -> "file-path":
+  let gddType = typeof prop.gddType === "string" ? prop.gddType : "";
+  while (gddType) {
+    // List of supported GUI components:
+    if (gddType === "file-path/image-path") return componentImagePicker(prop);
+    if (gddType === "file-path") return componentFilePicker(prop);
+    if (gddType === "color-rrggbb") return componentRRGGBB(prop);
+
+    const lastSlash = gddType.lastIndexOf("/");
+    gddType = lastSlash > 0 ? gddType.slice(0, lastSlash) : "";
+  }
 
   // Fall back to handle the basic types:
   const basicType = Array.isArray(prop.type) ? prop.type[0] : prop.type;

@@ -122,7 +122,7 @@
                 {
                     "source": "v1/examples/l3rd-name/graphic.mjs",
                     "archive": "graphic.mjs",
-                    "sha256": "2c6440e4b1fd040316f89b9536df5772abc9a6a769fe98a32824991f901ccf42"
+                    "sha256": "72af86853b7251de2c9fc52677f45bb15e5a6b40c7e4bdce9c311f407cd0aad0"
                 },
                 {
                     "source": "v1/examples/l3rd-name/l3rd.ograf.json",

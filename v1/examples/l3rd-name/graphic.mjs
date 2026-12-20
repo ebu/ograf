@@ -168,6 +168,13 @@ class MyGraphic extends HTMLElement {
 
     timeline.add(actionTimeline, 0);
 
+    if (params.skipAnimation) {
+      // Jump to the end state right away. Waiting would need an animation frame,
+      // and a Renderer may not provide one (e.g. while the Graphic is loaded in a hidden frame):
+      timeline.progress(1);
+      return;
+    }
+
     // Wait for timeline to finish animating:
     await timeline.then();
   }

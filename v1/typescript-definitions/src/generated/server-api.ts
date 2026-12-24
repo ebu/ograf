@@ -757,7 +757,7 @@ export interface paths {
                 };
             };
             responses: {
-                /** @description updateAction() successfully executed */
+                /** @description updateAction() was executed and its Promise resolved on the Renderer */
                 200: {
                     headers: {
                         [name: string]: unknown;
@@ -773,6 +773,20 @@ export interface paths {
                             statusCode: number;
                             /** @description Returned by the updateAction() method */
                             statusMessage?: string;
+                        } & {
+                            [key: string]: unknown;
+                        };
+                    };
+                };
+                /** @description The action was accepted, but the Server responded before updateAction() resolved on the Renderer. The Graphic may still be animating. */
+                202: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @description Unique ID of the affected GraphicInstance */
+                            graphicInstanceId: components["schemas"]["GraphicInstanceId"];
                         } & {
                             [key: string]: unknown;
                         };
@@ -847,7 +861,7 @@ export interface paths {
                 };
             };
             responses: {
-                /** @description playAction() successfully executed */
+                /** @description playAction() was executed and its Promise resolved on the Renderer */
                 200: {
                     headers: {
                         [name: string]: unknown;
@@ -871,6 +885,20 @@ export interface paths {
                              * @example 1
                              */
                             currentStep?: number;
+                        } & {
+                            [key: string]: unknown;
+                        };
+                    };
+                };
+                /** @description The action was accepted, but the Server responded before playAction() resolved on the Renderer. The Graphic may still be animating. */
+                202: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @description Unique ID of the affected GraphicInstance */
+                            graphicInstanceId: components["schemas"]["GraphicInstanceId"];
                         } & {
                             [key: string]: unknown;
                         };
@@ -945,7 +973,7 @@ export interface paths {
                 };
             };
             responses: {
-                /** @description stopAction() successfully executed */
+                /** @description stopAction() was executed and its Promise resolved on the Renderer */
                 200: {
                     headers: {
                         [name: string]: unknown;
@@ -964,6 +992,20 @@ export interface paths {
                              * @example Stopped safely
                              */
                             statusMessage?: string;
+                        } & {
+                            [key: string]: unknown;
+                        };
+                    };
+                };
+                /** @description The action was accepted, but the Server responded before stopAction() resolved on the Renderer. The Graphic may still be animating. */
+                202: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @description Unique ID of the affected GraphicInstance */
+                            graphicInstanceId: components["schemas"]["GraphicInstanceId"];
                         } & {
                             [key: string]: unknown;
                         };
@@ -1043,7 +1085,7 @@ export interface paths {
                 };
             };
             responses: {
-                /** @description customAction() successfully executed */
+                /** @description customAction() was executed and its Promise resolved on the Renderer */
                 200: {
                     headers: {
                         [name: string]: unknown;
@@ -1062,6 +1104,20 @@ export interface paths {
                              * @example Highlighting
                              */
                             statusMessage?: string;
+                        } & {
+                            [key: string]: unknown;
+                        };
+                    };
+                };
+                /** @description The action was accepted, but the Server responded before customAction() resolved on the Renderer. The Graphic may still be animating. */
+                202: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @description Unique ID of the affected GraphicInstance */
+                            graphicInstanceId: components["schemas"]["GraphicInstanceId"];
                         } & {
                             [key: string]: unknown;
                         };

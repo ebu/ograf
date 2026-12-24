@@ -38,6 +38,11 @@ For `updateAction`, `playAction`, `stopAction` and `customActions/{customActionI
   example to let one Graphic finish animating out before the next one animates in.
 * A Server that responds before the Promise resolved, for example because it sends the action to several Renderers or
   stores it for a Renderer that is not connected, MUST respond with `202` instead.
+* A Server that waits SHOULD stop waiting after a time it chooses, for example the Graphic's `actionDurations` plus a
+  margin, and then respond with `202`. The action was still sent, so this is not an error.
+* A response is about the action it answers, not the GraphicInstance's current state. A Controller SHOULD NOT let the
+  response to an earlier action override a later one, for example a `stopAction` that resolves after a `playAction`
+  has brought the Graphic back.
 * A Controller that receives `202` does not know when the action finished. It MAY use the Graphic's `actionDurations`
   (see the [Graphics specification](Specification.md#action-durations)) to estimate it.
 
